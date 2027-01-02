@@ -1,0 +1,33 @@
+{
+  "name": "extrator-bancario-saas",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.100",
+    "@supabase/supabase-js": "^2.45.0",
+    "lucide-react": "^1.24.0",
+    "mupdf": "^1.27.0",
+    "next": "16.5.3",
+    "pdfjs-dist": "^4.6.82",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "recharts": "^2.15.4",
+    "unpdf": "^0.12.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

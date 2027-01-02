@@ -1,0 +1,25 @@
+# bankflow (contêiner bankflow, /opt/bankflow).
+http:
+  middlewares:
+    bankflow-ritmo:
+      rateLimit: { average: 40, period: 1s, burst: 150 }
+  routers:
+    https-bankflow:
+      rule: "Host(`bankflow.77-216-203-35.sslip.io`)"
+      service: bankflow
+      entryPoints: [https]
+      priority: 100
+      middlewares: [compressao-estevam@file, bankflow-ritmo]
+      tls: { certResolver: letsencrypt }
+    http-bankflow:
+      rule: "Host(`bankflow.77-216-203-35.sslip.io`)"
+      service: bankflow
+      entryPoints: [http]
+      priority: 100
+      middlewares: [redirect-to-https@file]
+  services:
+    bankflow:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: "http://bankflow:3000/"

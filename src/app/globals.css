@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #191c1f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --color-creme: #fff6ec;
+  --color-creme-deep: #f6eadb;
+  --color-tinta: #101010;
+  --color-laranja: #ff4f01;
+  --color-laranja-forte: #c2410c;
+  --color-cinza-texto: #5b5b63;
+  --color-linha: #d9cfc3;
+  --color-canvas-light: #ffffff;
+  --color-canvas-dark: #000000;
+  --color-surface-soft: #f4f4f4;
+  --color-surface-card: #ffffff;
+  --color-surface-elevated: #16181a;
+  --color-hairline-light: #e2e2e7;
+  --color-hairline-dark: rgba(255, 255, 255, 0.12);
+  --color-hairline-strong: #191c1f;
+  --color-ink: #191c1f;
+  --color-body: #1f2226;
+  --color-mute: #505a63;
+  --color-on-dark: #ffffff;
+  --color-on-dark-mute: rgba(255, 255, 255, 0.72);
+  --color-brand: #c2410c;
+  --color-brand-bright: #ea580c;
+  --color-brand-deep: #9a3412;
+  --color-accent-teal: #00a87e;
+  --color-accent-warning: #ec7e00;
+  --color-accent-danger: #e23b4a;
+  --radius-card: 20px;
+  --radius-mockup: 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a,
+button {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 200ms;
+}
+
+button {
+  cursor: pointer;
+}
+
+.login-inp {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #c9c9cd;
+  background: transparent;
+  padding: 8px 0;
+  font-size: 15px;
+  color: #191c1f;
+  outline: none;
+}
+.login-inp::placeholder {
+  color: #8d969e;
+}
+.login-inp:focus {
+  border-bottom-color: #c2410c;
+}
+
+/* Inputs do app (cards claros) */
+.field-inp {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #e2e2e7;
+  background: #ffffff;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #191c1f;
+  outline: none;
+}
+.field-inp:focus {
+  border-color: #c2410c;
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12);
+}
+
+::selection {
+  background: #c2410c;
+  color: #ffffff;
+}
+
+@keyframes dashboard-progress {
+  0% {
+    transform: translateX(-65%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation-duration: 600ms;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-enter-title,
+.hero-enter-subtitle,
+.hero-enter-actions {
+  animation-name: hero-fade-up;
+}
+
+.hero-enter-title {
+  animation-delay: 0ms;
+}
+
+.hero-enter-subtitle {
+  animation-delay: 200ms;
+}
+
+.hero-enter-actions {
+  animation-delay: 400ms;
+}
+
+.hero-enter-mockup {
+  animation-name: hero-slide-in;
+  animation-delay: 300ms;
+}
+
+[data-visible='false'] .animate-on-scroll-item {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+}
+
+[data-visible='true'] .animate-on-scroll-item {
+  animation: fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--stagger-delay, var(--animation-delay, 0ms));
+}
+
+.interactive-card,
+.interactive-plan,
+.interactive-button,
+.interactive-link,
+.faq-item summary span:last-child {
+  will-change: transform;
+}
+
+.interactive-card,
+.interactive-plan {
+  transition:
+    transform 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    filter 200ms ease;
+}
+
+.interactive-card:hover {
+  transform: scale(1.02);
+  filter: brightness(1.04);
+}
+
+.interactive-plan:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.03);
+}
+
+.interactive-button:hover {
+  transform: scale(1.05);
+}
+
+.interactive-link:hover {
+  opacity: 1;
+}
+
+.faq-content {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms ease;
+}
+
+.faq-item[open] .faq-content {
+  grid-template-rows: 1fr;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-enter,
+  [data-visible='false'] .animate-on-scroll-item,
+  [data-visible='true'] .animate-on-scroll-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .faq-content,
+  .faq-item[open] .faq-content {
+    grid-template-rows: 1fr;
+  }
+}
+
+/* ───────── Sistema visual do site (fundo creme, tinta preta, laranja) ───────── */
+.font-display { font-family: var(--font-display), var(--font-body), sans-serif; }
+
+/* Botão em pílula com "degrau" embaixo, como uma tecla */
+.bf-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  height: 3.5rem; padding: 0 1.75rem; border-radius: 999px;
+  font-weight: 600; font-size: 1.0625rem; letter-spacing: -.01em;
+  box-shadow: 0 5px 0 0 #bdb3a7;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+.bf-btn:hover { transform: translateY(2px); box-shadow: 0 3px 0 0 #bdb3a7; }
+.bf-btn:active { transform: translateY(5px); box-shadow: 0 0 0 0 #bdb3a7; }
+.bf-btn:focus-visible { outline: 3px solid #101010; outline-offset: 3px; }
+.bf-btn-laranja { background: #ff4f01; color: #101010; }
+.bf-btn-laranja:hover { background: #ff6a26; }
+.bf-btn-tinta { background: #101010; color: #fff6ec; }
+.bf-btn-tinta:hover { background: #2a2a2a; }
+
+/* Etiqueta de seção contornada */
+.bf-etiqueta {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border: 1px solid #cfc4b6; border-radius: 999px; padding: .5rem 1.1rem;
+  font-size: .95rem; font-weight: 600; color: #101010; background: transparent;
+}
+
+.bf-cartao { border: 1px solid #ddd2c5; border-radius: 22px; background: #fffaf4; }
+.bf-cartao-destaque { border-color: #ff4f01; }
+
+/* Sublinhado desenhado à mão no título */
+.bf-rabisco { position: relative; white-space: nowrap; }
+.bf-rabisco svg { position: absolute; left: -2%; bottom: -.18em; width: 104%; height: .42em; }
+.bf-rabisco path { stroke-dasharray: 520; stroke-dashoffset: 520; animation: bf-desenha 1.1s .5s cubic-bezier(.65,0,.35,1) forwards; }
+@keyframes bf-desenha { to { stroke-dashoffset: 0; } }
+
+/* Faixa de bancos/formatos rolando */
+.bf-faixa { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.bf-faixa-trilho { display: flex; width: max-content; animation: bf-rola 38s linear infinite; }
+.bf-faixa:hover .bf-faixa-trilho { animation-play-state: paused; }
+@keyframes bf-rola { to { transform: translateX(-50%); } }
+
+/* Pássaro do logo "respira" no hero */
+.bf-flutua { animation: bf-flutua 5s ease-in-out infinite; }
+@keyframes bf-flutua { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(-2deg); } }
+
+.bf-faq summary::-webkit-details-marker { display: none; }
+.bf-faq[open] .bf-faq-sinal { transform: rotate(45deg); background: #ff4f01; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-rabisco path { stroke-dashoffset: 0; }
+  .bf-faixa-trilho, .bf-flutua { animation: none !important; }
+}
